@@ -1,37 +1,86 @@
-/* Overall page layout */
+:root {
+  --bg: #fdf5dbc2;          /* Soft off-white background (easier on the eyes than pure white) */
+  --text: #18181b;        /* Deep charcoal text (looks sharper than pure black) */
+  --text-muted: #52525b;  /* Muted gray for secondary info and footer */
+  --accent: #1d4ed8;      /* Restrained blue for links */
+  --border: #afafaf;      /* Thin, subtle divider lines */
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+/* 2. Base page styling */
 body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Main content expands to fill available space */
-main {
-    flex: 1;
+/* Keeps the page centered with clean margins */
+.page-shell {
+  width: 100%;
+  max-width: 1000px;        /* Controls text width (smaller = wider side margins) */
+  margin: 0 auto;          /* Centers the column horizontally */
+  padding: 0 24px;         /* Keeps text off the screen edge on mobile/small windows */
+  box-sizing: border-box;  /* Ensures padding doesn't push width past 100% */
 }
 
-/* Footer appearance */
+main.page-shell {
+  flex: 1;                 /* Expands main area to push the footer to the bottom */
+  padding-top: 64px;       /* Top margin above your name */
+  padding-bottom: 64px;    /* Space between your CV section and the footer */
+}
+
+/* Footer styling */
 .site-footer {
-    margin-top: 50px;
-    padding: 20px 0;
-
-    background: white;
-    border-top: 1px solid #dce3e9;
-
-    color: #71808d;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 12px;
-    line-height: 1.6;
+  border-top: 1px solid var(--border);  /* Thin divider line above the footer */
+  padding: 28px 0;                      /* Breathing room above and below copyright text */
+  color: var(--text-muted);             /* Softer gray so it stays subtle */
+  font-size: 0.85rem;                   /* Slightly smaller than body text */
+  line-height: 1.5;
 }
 
-/* Footer content alignment */
-.footer-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-/* Remove default paragraph spacing */
 .footer-inner p {
-    margin: 0;
+  margin: 0 0 8px 0;                    /* Small gap between the two copyright lines */
+}
+
+.footer-inner p:last-child {
+  margin-bottom: 0;
+}
+
+/* 3. Headings and section hierarchy */
+h1 {
+  font-size: 2.25rem;            /* ~36px: bold, clear page title */
+  font-weight: 700;
+  letter-spacing: -0.025em;      /* Slightly tighter spacing makes large sans-serif text look sharper */
+  line-height: 1.2;
+  margin: 0 0 24px 0;
+}
+
+h2 {
+  font-size: 1.35rem;            /* ~22px: major section titles (Research, Writing, CV) */
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 56px 0 16px 0;         /* Generous gap above each new section */
+  padding-top: 28px;             /* Breathing room between the divider line and the title */
+  border-top: 1px solid var(--border);  /* Subtle horizontal line separating sections */
+}
+
+h4 {
+  font-size: 0.85rem;            /* Small, clean category label */
+  font-weight: 600;
+  text-transform: uppercase;     /* Turns subsection titles into ALL CAPS */
+  letter-spacing: 0.08em;        /* Spreads letters slightly so small uppercase is easy to read */
+  color: var(--text-muted);
+  margin: 32px 0 12px 0;
+}
+
+p {
+  margin: 0 0 16px 0;            /* Consistent vertical spacing between paragraphs */
 }
