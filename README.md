@@ -1,2 +1,2 @@
 # dmillerphys.github.io
-Academic Webpage
+Douglas Miller academic website
